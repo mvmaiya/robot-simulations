@@ -10,7 +10,8 @@ canvas.pack()
 # Draw 3 LEDs as circles
 led_red = canvas.create_oval(20, 20, 60, 60, fill="gray")
 led_green = canvas.create_oval(120, 20, 160, 60, fill="gray")
-led_blue = canvas.create_oval(220, 20, 260, 60, fill="gray")
+led_orange = canvas.create_oval(220, 20, 260, 60, fill="gray")
+# arc = canvas.create_arc(20, 50, 190, 240, start=0, extent=110, fill="red")
 
 def turn_on(led_object, color):
     canvas.itemconfig(led_object, fill=color)
@@ -27,18 +28,22 @@ try:
     while True:
         # Red LED
         turn_on(led_red, "red")
-        time.sleep(1)
-        turn_off(led_red)
-        
-        # Green LED
+        turn_on(led_orange, "orange")
         turn_on(led_green, "green")
         time.sleep(1)
+        turn_off(led_red)
+        turn_off(led_orange)
         turn_off(led_green)
+        time.sleep(1)
         
         # Blue LED
-        turn_on(led_blue, "blue")
-        time.sleep(1)
-        turn_off(led_blue)
+        # turn_on(led_green, "green")
+        # time.sleep(0)
+
+        # Green LED
+        # turn_on(led_orange, "orange")
+        # time.sleep(0)
+        
         
         # Check if window is still open
         if not root.winfo_exists():
